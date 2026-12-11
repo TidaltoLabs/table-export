@@ -1,0 +1,11 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [0.1.0] - 2026-12-11
+
+### Added
+- 初始独立开源版本发布 `@tidaltolabs/table-export`。
+- 提供 CSV 安全导出：`neutralizeCsvFormula`、`buildCsvContent`、`buildCsvBytes`（默认 UTF-8 BOM + 公式注入前置引号转义）。
+- 提供原生 OOXML XLSX 构建：`crc32`、`escapeXml`、`toExcelColName`、`displayWidth`、`sanitizeSheetName`、`parseSafeExcelNumber`、`buildWorksheetXml`、`buildZipStore`、`buildXlsxBytes`、`buildMultiSheetXlsxBytes`。
+- 提供浏览器触发下载 API：`sanitizeDownloadFilename`、`triggerBlobDownload`、`exportTableData`、`exportMultiSheetXlsx`。
