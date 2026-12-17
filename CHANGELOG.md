@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.7.2] - 2026-12-17
+
+- 随 `markdown-kit` 全生态锁步统一升版至 `0.7.2`。
+
 ## [0.7.1] - 2026-12-17
 
 - `exportTableSegment` 新增 `stripMarkdown` 与 `transformCell` 单元格清洗扩展、空表头安全短路及 `sheetName` 自动文件名回退。
