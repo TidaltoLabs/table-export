@@ -1,4 +1,10 @@
-import type { MultiSheetExportOptions, TableExportOptions } from "./types.js";
+import type {
+  ExportTableSegmentOptions,
+  MultiSheetExportOptions,
+  TableExportOptions,
+  TableSegmentExportResult,
+  TableSegmentInput
+} from "./types.js";
 import { buildCsvBytes } from "./csv.js";
 import { buildMultiSheetXlsxBytes, buildXlsxBytes } from "./xlsx.js";
 
@@ -77,6 +83,37 @@ export function exportTableData(options: TableExportOptions): void {
     }),
     ensureExtension(safeBase, ".xlsx")
   );
+}
+
+/**
+ * 将流式或富文本解析产出的表格段直接构建为可下载或落盘的 CSV/XLSX 字节结果。
+ * 兼容 `@tidaltolabs/markdown-stream` 的 `TableStreamSegment` 结构而保持零强耦合依赖。
+ */
+export function exportTableSegment(
+  segment: TableSegmentInput,
+  options: ExportTableSegmentOptions = {}
+): TableSegmentExportResult {
+  const format = options.format ?? "xlsx";
+  const safeBase = sanitizeDownloadFilename(options.filename);
+  const headers = [...segment.headers];
+  const rows = segment.rows.map((r) => [...r]);
+
+  const bytes =
+    format === "csv"
+      ? buildCsvBytes(headers, rows)
+      : buildXlsxBytes(headers, rows, options.sheetName, options.freezeHeader ?? true);
+
+  const mimeType =
+    format === "csv"
+      ? "text/csv;charset=utf-8;"
+      : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+  const filename = ensureExtension(safeBase, format === "csv" ? ".csv" : ".xlsx");
+
+  if (options.download) {
+    triggerBlobDownload(new Blob([new Uint8Array(bytes)], { type: mimeType }), filename);
+  }
+
+  return { format, filename, mimeType, bytes };
 }
 
 /**

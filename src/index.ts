@@ -1,7 +1,10 @@
 export type {
+  ExportTableSegmentOptions,
   MultiSheetExportOptions,
   TableExportFormat,
   TableExportOptions,
+  TableSegmentExportResult,
+  TableSegmentInput,
   WorksheetSpec,
   ZipEntry
 } from "./types.js";
@@ -21,6 +24,7 @@ export {
 export {
   exportMultiSheetXlsx,
   exportTableData,
+  exportTableSegment,
   sanitizeDownloadFilename,
   triggerBlobDownload
 } from "./download.js";

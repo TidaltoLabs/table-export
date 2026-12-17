@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.7.0] - 2026-12-17
+
+- 新增 `exportTableSegment`（以及 `TableSegmentInput` / `ExportTableSegmentOptions` / `TableSegmentExportResult`）零强耦合直出适配器，支持 CSV/XLSX 字节构建与可选浏览器下载。
+- 随 `markdown-kit` 全生态锁步统一升版至 `0.7.0`。
+
 ## [0.6.0] - 2026-12-15
 
 - 随 `markdown-kit` 全生态锁步统一升级版本号至 `0.6.0`（无接口破坏性变更）。
