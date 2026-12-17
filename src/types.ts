@@ -45,18 +45,32 @@ export interface TableSegmentInput {
   rows: readonly (readonly unknown[])[];
 }
 
+/** 单元格导出转换上下文 */
+export interface CellTransformContext {
+  /** 行索引（表头行固定为 `-1`，数据行从 `0` 开始计数） */
+  rowIndex: number;
+  /** 列索引（从 `0` 开始计数） */
+  colIndex: number;
+  /** 当前单元格是否属于表头行 */
+  isHeader: boolean;
+}
+
 /** 表格段导出配置项 */
 export interface ExportTableSegmentOptions {
   /** 导出目标格式（默认 xlsx） */
   format?: TableExportFormat;
   /** 下载文件名（自动补充扩展名与清洗非法字符） */
   filename?: string;
-  /** 工作表名称（仅 xlsx 格式生效） */
+  /** 工作表名称（仅 xlsx 格式生效；未传时在提供 filename 后默认回退至清洗后的文件名） */
   sheetName?: string;
   /** 是否冻结首行表头（默认 true） */
   freezeHeader?: boolean;
   /** 是否在浏览器中触发下载（默认仅当显式为 true 且处于浏览器 DOM 环境时触发） */
   download?: boolean;
+  /** 是否自动剥离表头与字符串单元格中的行内 Markdown 标记（默认 false） */
+  stripMarkdown?: boolean;
+  /** 自定义单元格转换钩子（在 stripMarkdown 之后执行） */
+  transformCell?: (value: unknown, ctx: CellTransformContext) => unknown;
 }
 
 /** exportTableSegment 返回产物结构 */

@@ -60,4 +60,88 @@ describe("exportTableSegment 分段直出适配器", () => {
       exportTableSegment({ headers: ["A"], rows: [[1]] }, { download: true }),
     ).toThrow("浏览器 DOM 环境");
   });
+
+  it("支持 stripMarkdown、transformCell、空表头安全短路与 sheetName 自动回退", () => {
+    function parseStoreZip(zip: Uint8Array): Map<string, string> {
+      const view = new DataView(zip.buffer, zip.byteOffset, zip.byteLength);
+      const decoder = new TextDecoder();
+      const files = new Map<string, string>();
+      let cursor = 0;
+      while (cursor + 4 <= zip.length && view.getUint32(cursor, true) === 0x04_03_4b_50) {
+        const compSize = view.getUint32(cursor + 18, true);
+        const nameLen = view.getUint16(cursor + 26, true);
+        const extraLen = view.getUint16(cursor + 28, true);
+        const name = decoder.decode(zip.subarray(cursor + 30, cursor + 30 + nameLen));
+        const dataStart = cursor + 30 + nameLen + extraLen;
+        files.set(name, decoder.decode(zip.subarray(dataStart, dataStart + compSize)));
+        cursor = dataStart + compSize;
+      }
+      return files;
+    }
+
+    vi.stubGlobal("document", undefined);
+    const emptyRes = exportTableSegment(
+      { headers: [], rows: [["orphan"]] },
+      { filename: "空表", download: true },
+    );
+    expect(emptyRes.bytes).toHaveLength(0);
+    expect(emptyRes.filename).toBe("空表.xlsx");
+
+    const seenContexts: Array<{ rowIndex: number; colIndex: number; isHeader: boolean }> = [];
+    const mdCsv = exportTableSegment(
+      {
+        headers: ["**指标**", "[名称](https://example.com)", "表达式与危险值"],
+        rows: [
+          ["*合计* (`**keep**`)", "~~100~~", "2 * 3 + 4 * 5"],
+          ["![图示](https://cdn.test/a.png)![](https://cdn.test/b.png)", "**a *b* c**", "snake_case_var"],
+          ["\\*转义\\*", "[Foo](https://wiki.test/A_(B))", "**=SUM(A1)**"],
+        ],
+      },
+      {
+        format: "csv",
+        filename: "季度明细",
+        stripMarkdown: true,
+        transformCell: (v, ctx) => {
+          seenContexts.push(ctx);
+          return ctx.isHeader ? String(v).trim() : v;
+        },
+      },
+    );
+    const csvText = new TextDecoder().decode(mdCsv.bytes);
+    expect(csvText).toContain('"指标","名称","表达式与危险值"');
+    expect(csvText).toContain('"合计 (**keep**)","100","2 * 3 + 4 * 5"');
+    expect(csvText).toContain('"图示","a b c","snake_case_var"');
+    expect(csvText).toContain('"*转义*","Foo","\'=SUM(A1)"');
+    expect(seenContexts[0]).toEqual({ rowIndex: -1, colIndex: 0, isHeader: true });
+    expect(seenContexts[3]).toEqual({ rowIndex: 0, colIndex: 0, isHeader: false });
+
+    const mdXlsx = exportTableSegment(
+      {
+        headers: ["指标", "数值"],
+        rows: [["测试", "**100**"]],
+      },
+      {
+        format: "xlsx",
+        filename: "销售汇总.xlsx",
+        stripMarkdown: true,
+      },
+    );
+    const mdFiles = parseStoreZip(mdXlsx.bytes);
+    expect(mdFiles.get("xl/workbook.xml")).toContain('name="销售汇总"');
+    expect(mdFiles.get("xl/worksheets/sheet1.xml")).toContain("<v>100</v>");
+
+    const longSheetXlsx = exportTableSegment(
+      { headers: ["A"], rows: [[1]] },
+      { filename: "123456789012345678901234567890'abc" },
+    );
+    const longFiles = parseStoreZip(longSheetXlsx.bytes);
+    expect(longFiles.get("xl/workbook.xml")).toContain('name="123456789012345678901234567890"');
+
+    const blankFnXlsx = exportTableSegment(
+      { headers: ["A"], rows: [[1]] },
+      { filename: "   " },
+    );
+    const blankFiles = parseStoreZip(blankFnXlsx.bytes);
+    expect(blankFiles.get("xl/workbook.xml")).toContain('name="Sheet1"');
+  });
 });

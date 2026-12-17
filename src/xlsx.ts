@@ -99,8 +99,11 @@ export function sanitizeSheetName(raw?: string, fallback = "Sheet1"): string {
     .replaceAll(INVALID_SHEET_CHARS_RE, "_")
     .replace(/^'+|'+$/g, "")
     .trim();
-  const base = cleaned || fallback;
-  return base.slice(0, 31);
+  const truncated = (cleaned || fallback)
+    .slice(0, 31)
+    .replace(/^'+|'+$/g, "")
+    .trim();
+  return truncated || fallback.slice(0, 31);
 }
 
 /**

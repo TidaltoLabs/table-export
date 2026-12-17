@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.7.1] - 2026-12-17
+
+- `exportTableSegment` 新增 `stripMarkdown` 与 `transformCell` 单元格清洗扩展、空表头安全短路及 `sheetName` 自动文件名回退。
+- 随 `markdown-kit` 全生态锁步统一升版至 `0.7.1`。
+
 ## [0.7.0] - 2026-12-17
 
 - 新增 `exportTableSegment`（以及 `TableSegmentInput` / `ExportTableSegmentOptions` / `TableSegmentExportResult`）零强耦合直出适配器，支持 CSV/XLSX 字节构建与可选浏览器下载。
