@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.7.3] - 2026-12-18
+
+- 随 `markdown-kit` 全生态锁步统一升版至 `0.7.3`。
+
 ## [0.7.2] - 2026-12-17
 
 - 随 `markdown-kit` 全生态锁步统一升版至 `0.7.2`。
