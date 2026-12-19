@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-零运行时依赖、面向浏览器与 Node.js 的通用结构化表格导出工具库（当前版本 `0.1.0`），支持安全 CSV（UTF-8 BOM + 公式注入防御）与原生 OOXML `.xlsx`（单/多工作表、表头冻结、CJK 字符列宽自适配、纯 STORE ZIP 打包）。
+零运行时依赖、面向浏览器与 Node.js 的通用结构化表格导出工具库（当前锁步版本 `0.8.1`），支持安全 CSV（UTF-8 BOM + 公式注入防御 + `stripMarkdown` / 空表保护）与原生 OOXML `.xlsx`（单/多工作表、表头冻结、CJK 字符列宽自适配、纯 STORE ZIP 打包）。
 
 ## 核心特性
 

@@ -1,6 +1,6 @@
 # table-export 完整 API 与参数参考
 
-本文档列出 `@tidaltolabs/table-export@0.1.0` 的全部导出类型、CSV/XLSX 构建器与浏览器下载函数。
+本文档列出 `@tidaltolabs/table-export@0.8.1` 的全部导出类型、CSV/XLSX 构建器与浏览器下载函数。
 
 ---
 
