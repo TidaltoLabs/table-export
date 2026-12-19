@@ -1,6 +1,6 @@
 {
   "name": "@tidaltolabs/table-export",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "零运行时依赖的浏览器与 Node 通用 CSV/XLSX 表格导出库（含公式注入防御、多工作表、冻结表头与 CJK 列宽自适配）",
   "license": "Apache-2.0",
   "author": "TidaltoLabs",
