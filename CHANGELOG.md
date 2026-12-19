@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.8.0] - 2026-12-19
+
+### 变更
+- 随 `markdown-kit v0.8.0` 全仓锁步升版发布，保持对外 API 与契约完全兼容。
+
 ## [0.7.4] - 2026-12-18
 
 - 随 `markdown-kit` 全生态锁步统一升版至 `0.7.4`。
